@@ -1,0 +1,14 @@
+pandas
+numpy
+scikit-learn
+xgboost
+sentence-transformers
+faiss-cpu
+shap
+statsmodels
+matplotlib
+seaborn
+wordcloud
+streamlit
+fpdf2
+joblib

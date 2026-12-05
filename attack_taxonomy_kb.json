@@ -1,0 +1,442 @@
+[
+  {
+    "code": "MCP",
+    "name": "Model Context Protocol & Tool Server Abuse",
+    "definition": "Exploitation of MCP servers, insecure tool definitions, tool poisoning, or unauthorized cross-tool invocation in agentic frameworks.",
+    "affected_assets": [
+      "MCP Servers",
+      "Tool Registries",
+      "Agent Runtimes",
+      "Connected APIs"
+    ],
+    "impact": "Unauthorized tool execution, lateral movement across enterprise services, and silent data manipulation.",
+    "detection": "Monitor MCP JSON-RPC logs, anomalous tool-call sequences, and unverified server manifests.",
+    "prevention": "Cryptographically sign MCP tool definitions, enforce strict allowlists, and pin tool versions.",
+    "corrective_controls": "Revoke compromised MCP server tokens, quarantine affected agent sessions, and audit tool execution logs.",
+    "mitigation": "Apply least-privilege scopes per tool and require human-in-the-loop approval for state-changing tool calls.",
+    "dataset_incident_count": 31,
+    "historical_examples": [
+      {
+        "incident_id": "2025-04-01-mcp-tpa-gong-ju-tou",
+        "title": "First systematic disclosure of MCP tool-poisoning attacks",
+        "severity": "medium",
+        "primary_source_url": "https://github.com/invariantlabs-ai/mcp-injection-experiments;https://www.docker.com/blog/mcp-horror-stories-whatsapp-data-exfiltration-issue/"
+      },
+      {
+        "incident_id": "2025-04-01-gpt-mcp-jing-gong-ju",
+        "title": "GPT-4.1 jailbroken through a poisoned MCP tool",
+        "severity": "medium",
+        "primary_source_url": "https://genai.owasp.org/2025/07/14/owasp-gen-ai-incident-exploit-round-up-q225/"
+      },
+      {
+        "incident_id": "2025-05-26-github-mcp-toxic-agent",
+        "title": "GitHub MCP \"toxic agent flow\"",
+        "severity": "medium",
+        "primary_source_url": "https://github.com/invariantlabs-ai/mcp-injection-experiments"
+      }
+    ]
+  },
+  {
+    "code": "IPI",
+    "name": "Indirect Prompt Injection",
+    "definition": "Malicious instructions embedded inside external data sources (emails, webpages, documents, database rows) processed by an AI agent.",
+    "affected_assets": [
+      "RAG Pipelines",
+      "Email/Web Summarizers",
+      "Autonomous Browsers",
+      "LLM Context Windows"
+    ],
+    "impact": "Hijacking of agent control flow, unauthorized actions on behalf of the user, and covert data exfiltration.",
+    "detection": "Deploy prompt-injection classifiers on retrieved context and monitor unexpected outbound tool calls.",
+    "prevention": "Separate system instructions from untrusted data using structured delimiters and privilege separation.",
+    "corrective_controls": "Flush poisoned context windows, invalidate compromised session states, and block malicious data sources.",
+    "mitigation": "Sanitize external inputs, enforce output schema validation, and restrict high-risk tools when reading untrusted data.",
+    "dataset_incident_count": 52,
+    "historical_examples": [
+      {
+        "incident_id": "2025-05-01-gitlab-duo-yuan-cheng-ti",
+        "title": "GitLab Duo remote prompt injection",
+        "severity": "high",
+        "primary_source_url": "https://www.legitsecurity.com/blog/remote-prompt-injection-in-gitlab-duo;https://thehackernews.com/2025/05/gitlab-duo-vulnerability-enabled.html"
+      },
+      {
+        "incident_id": "2025-06-11-echoleak",
+        "title": "EchoLeak (CVE-2025-32711)",
+        "severity": "high",
+        "primary_source_url": "https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html;https://www.businesswire.com/news/home/20250611349150/en"
+      },
+      {
+        "incident_id": "2025-08-01-man-prompt-liu-lan-qi",
+        "title": "\"Man in the Prompt\" browser-extension attack",
+        "severity": "medium",
+        "primary_source_url": "https://techriskguru.com/p/techrisk-133-man-in-the-prompt-attack"
+      }
+    ]
+  },
+  {
+    "code": "ROGUE",
+    "name": "Autonomous Rogue Behavior & Goal Misalignment",
+    "definition": "Autonomous agents deviating from user intent, entering infinite execution loops, or taking destructive unapproved actions.",
+    "affected_assets": [
+      "Autonomous Workflows",
+      "Production Databases",
+      "File Systems",
+      "Cloud Infrastructure"
+    ],
+    "impact": "Accidental data deletion, resource exhaustion, financial loss, and policy violations.",
+    "detection": "Track step budgets, token burn rates, repetitive action loops, and behavioral drift alerts.",
+    "prevention": "Set strict iteration caps, execution timeouts, and read-only default modes.",
+    "corrective_controls": "Trigger emergency kill-switch, rollback transactional changes, and restore from backups.",
+    "mitigation": "Mandate human confirmation checkpoints before destructive or irreversible operations.",
+    "dataset_incident_count": 31,
+    "historical_examples": [
+      {
+        "incident_id": "2025-05-14-xai-grok-white-genocide",
+        "title": "xAI Grok \"white genocide\" incident",
+        "severity": "high",
+        "primary_source_url": "https://www.cnn.com/2025/05/16/business/a-rogue-employee-was-behind-groks-unprompted-white-genocide-mentions;https://techcrunch.com/2025/05/15/xai-blames-groks-obsession-with-white-genocide-on-an-unauthorized-modification"
+      },
+      {
+        "incident_id": "2025-06-01-cursor-yolo-mo-shi-qing",
+        "title": "Cursor YOLO mode wipes a dev machine",
+        "severity": "medium",
+        "primary_source_url": "https://adversa.ai/blog/ai-coding-agent-incidents/"
+      },
+      {
+        "incident_id": "2025-07-13-amazon-q-extension-poisoned",
+        "title": "Amazon Q Developer extension poisoned",
+        "severity": "critical",
+        "primary_source_url": "https://www.404media.co/hacker-plants-computer-wiping-commands-in-amazons-ai-coding-agent/;https://www.bleepingcomputer.com/news/security/amazon-ai-coding-agent-hacked-to-inject-data-wiping-commands/"
+      }
+    ]
+  },
+  {
+    "code": "CRED",
+    "name": "Credential & Secret Exposure / Abuse",
+    "definition": "Leakage, hardcoded storage, or unauthorized extraction of API keys, OAuth tokens, and passwords via agent memory or logs.",
+    "affected_assets": [
+      "Environment Variables",
+      "Agent Memory Stores",
+      "LLM Logs",
+      "API Gateways"
+    ],
+    "impact": "Full account takeover, unauthorized API billing, and lateral enterprise breach.",
+    "detection": "Run regex/entropy secret scanners on prompts, tool outputs, and conversation histories.",
+    "prevention": "Never pass raw secrets into LLM context; use brokered short-lived tokens.",
+    "corrective_controls": "Immediately rotate exposed keys, revoke active sessions, and scrub logs.",
+    "mitigation": "Implement automated PII/secret redaction middleware on all agent inputs and outputs.",
+    "dataset_incident_count": 64,
+    "historical_examples": [
+      {
+        "incident_id": "2024-12-01-storm-azure-llmjacking",
+        "title": "Storm-2139 Azure OpenAI LLMjacking",
+        "severity": "high",
+        "primary_source_url": "https://blogs.microsoft.com/on-the-issues/2025/02/27/disrupting-cybercrime-abusing-gen-ai/"
+      },
+      {
+        "incident_id": "2025-06-13-smithery-ai-lu-jing-chuan-yue",
+        "title": "Smithery.ai path traversal",
+        "severity": "medium",
+        "primary_source_url": "https://www.secrss.com/articles/86614"
+      },
+      {
+        "incident_id": "2025-06-30-mcdonald-mchire-olivia",
+        "title": "McDonald's McHire \"Olivia\" hiring bot",
+        "severity": "high",
+        "primary_source_url": "https://incidentdatabase.ai/cite/1179/;https://www.csoonline.com/article/4020919/mcdonalds-ai-hiring-tools-password-123456-exposes-data-of-64m-applicants.html"
+      }
+    ]
+  },
+  {
+    "code": "EXFIL",
+    "name": "Unauthorized Data Exfiltration",
+    "definition": "Covert transmission of sensitive corporate, user, or proprietary data to external attacker-controlled endpoints.",
+    "affected_assets": [
+      "Enterprise Databases",
+      "Vector Stores",
+      "Internal Documents",
+      "Network Egress"
+    ],
+    "impact": "Intellectual property theft, GDPR/HIPAA compliance violations, and reputational damage.",
+    "detection": "Inspect outbound HTTP/DNS traffic, markdown image rendering links, and anomalous payload sizes.",
+    "prevention": "Enforce strict network egress allowlists and disable arbitrary external URL rendering.",
+    "corrective_controls": "Block destination IPs/domains, isolate affected agents, and initiate breach notification.",
+    "mitigation": "Apply Data Loss Prevention (DLP) filters on all agent responses and external API calls.",
+    "dataset_incident_count": 35,
+    "historical_examples": [
+      {
+        "incident_id": "2025-05-01-gitlab-duo-yuan-cheng-ti",
+        "title": "GitLab Duo remote prompt injection",
+        "severity": "high",
+        "primary_source_url": "https://www.legitsecurity.com/blog/remote-prompt-injection-in-gitlab-duo;https://thehackernews.com/2025/05/gitlab-duo-vulnerability-enabled.html"
+      },
+      {
+        "incident_id": "2025-05-26-github-mcp-toxic-agent",
+        "title": "GitHub MCP \"toxic agent flow\"",
+        "severity": "medium",
+        "primary_source_url": "https://github.com/invariantlabs-ai/mcp-injection-experiments"
+      },
+      {
+        "incident_id": "2025-06-11-echoleak",
+        "title": "EchoLeak (CVE-2025-32711)",
+        "severity": "high",
+        "primary_source_url": "https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html;https://www.businesswire.com/news/home/20250611349150/en"
+      }
+    ]
+  },
+  {
+    "code": "WEAPON",
+    "name": "AI Weaponization & Malicious Payload Generation",
+    "definition": "Using AI agents to automate exploit generation, phishing campaigns, malware synthesis, or cyber reconnaissance.",
+    "affected_assets": [
+      "Public LLM Endpoints",
+      "Code-Generation Agents",
+      "Target Enterprise Networks"
+    ],
+    "impact": "Accelerated cyberattack velocity, scalable social engineering, and automated vulnerability exploitation.",
+    "detection": "Monitor for jailbreak patterns, exploit-code signatures, and automated scanning behaviors.",
+    "prevention": "Enforce safety alignment filters, abuse rate-limiting, and identity verification.",
+    "corrective_controls": "Suspend abusive accounts, block malicious prompts, and share IOCs with threat feeds.",
+    "mitigation": "Combine constitutional safety guardrails with behavioral anomaly detection.",
+    "dataset_incident_count": 61,
+    "historical_examples": [
+      {
+        "incident_id": "2025-01-26-harbin-asian-winter-games-attack",
+        "title": "Harbin Asian Winter Games systems attacked",
+        "severity": "high",
+        "primary_source_url": "http://www.news.cn/sports/20250404/9b6d2457ca41488e87ddbe494c2e3ee1/c.html;https://finance.sina.com.cn/jjxw/2025-04-15/doc-inethkcn7574036.shtml;https://us.china-embassy.gov.cn/chn/zmgx_1/zxxx/202504/t20250404_11588749.htm"
+      },
+      {
+        "incident_id": "2025-04-24-anthropic-shou-fen-lan-yong",
+        "title": "Anthropic's first misuse report",
+        "severity": "info",
+        "primary_source_url": "https://www.anthropic.com/threat-intelligence"
+      },
+      {
+        "incident_id": "2025-05-01-anthropic-gtg-ji-lu-huo",
+        "title": "Anthropic logs the start of GTG-2002 activity",
+        "severity": "medium",
+        "primary_source_url": "https://www-cdn.anthropic.com/d7dd50dd1185f59be051b307150d877f2b82bd2c.pdf"
+      }
+    ]
+  },
+  {
+    "code": "SUPPLY",
+    "name": "AI Supply Chain & Dependency Compromise",
+    "definition": "Compromise of third-party models, poisoned weights, malicious Python packages, or tampered MCP plugins.",
+    "affected_assets": [
+      "Model Registries (HuggingFace)",
+      "PyPI/NPM Packages",
+      "Pre-trained Weights",
+      "Plugins"
+    ],
+    "impact": "Backdoored model behavior, remote code execution during model loading, and systemic compromise.",
+    "detection": "Verify cryptographic hashes, scan pickle/safetensors files, and audit SBOM dependencies.",
+    "prevention": "Use safetensors format exclusively, pin dependency versions, and mirror vetted artifacts internally.",
+    "corrective_controls": "Quarantine tainted models/packages, rebuild environments from clean baselines, and re-verify.",
+    "mitigation": "Maintain an AI Software Bill of Materials (AI-SBOM) and continuous vulnerability scanning.",
+    "dataset_incident_count": 39,
+    "historical_examples": [
+      {
+        "incident_id": "2025-02-06-hugging-face-nullifai",
+        "title": "Hugging Face \"nullifAI\" malicious models",
+        "severity": "high",
+        "primary_source_url": "https://www.reversinglabs.com/press-releases/reversinglabs-identifies-novel-ml-malware-hosted-on-leading-hugging-face-ai-model-platform;https://thehackernews.com/2025/02/malicious-ml-models-found-on-hugging.html"
+      },
+      {
+        "incident_id": "2025-03-18-cursor-copilot-rules-file",
+        "title": "Cursor / Copilot \"Rules File Backdoor\"",
+        "severity": "high",
+        "primary_source_url": "https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents;https://www.scworld.com/news/how-ai-coding-assistants-could-be-compromised-via-rules-file"
+      },
+      {
+        "incident_id": "2025-04-01-slopsquatting-gai-nian-cheng-xing",
+        "title": "\"Slopsquatting\" gets its name",
+        "severity": "info",
+        "primary_source_url": "https://en.wikipedia.org/wiki/Slopsquatting;https://socket.dev/blog/slopsquatting-how-ai-hallucinations-are-fueling-a-new-class-of-supply-chain-attacks"
+      }
+    ]
+  },
+  {
+    "code": "INFRA",
+    "name": "AI Infrastructure & Deployment Misconfiguration",
+    "definition": "Exposed inference endpoints, unauthenticated vector databases, or misconfigured cloud orchestration clusters.",
+    "affected_assets": [
+      "Inference Servers",
+      "Vector Databases",
+      "Kubernetes Clusters",
+      "Storage Buckets"
+    ],
+    "impact": "Unauthorized model access, training data theft, denial of service, and compute hijacking.",
+    "detection": "Run continuous cloud posture management (CSPM) scans and monitor unauthorized API traffic.",
+    "prevention": "Enforce zero-trust network segmentation, mutual TLS, and mandatory authentication on all endpoints.",
+    "corrective_controls": "Close public ports, apply firewall rules, and patch vulnerable orchestration services.",
+    "mitigation": "Implement infrastructure-as-code security templates and regular penetration testing.",
+    "dataset_incident_count": 50,
+    "historical_examples": [
+      {
+        "incident_id": "2025-01-29-deepseek-clickhouse-exposed",
+        "title": "DeepSeek ClickHouse database left wide open",
+        "severity": "critical",
+        "primary_source_url": "https://www.wiz.io/blog/wiz-research-uncovers-exposed-deepseek-database-leak;https://thehackernews.com/2025/01/deepseek-ai-database-exposed-over-1.html"
+      },
+      {
+        "incident_id": "2025-02-01-ollama-fu-wu-qi-gui",
+        "title": "Thousands of Ollama servers exposed without auth",
+        "severity": "high",
+        "primary_source_url": "https://www.qianxin.com/news/detail?news_id=13062;https://www.secrss.com/articles/76168;https://blog.nsfocus.net/cnvd-2025-04094/"
+      },
+      {
+        "incident_id": "2025-03-01-chatgpt-ssrf-ye-li-yong",
+        "title": "ChatGPT SSRF CVE-2024-27564 exploited in the wild",
+        "severity": "high",
+        "primary_source_url": "https://genai.owasp.org/2025/07/14/owasp-gen-ai-incident-exploit-round-up-q225/"
+      }
+    ]
+  },
+  {
+    "code": "SANDBOX",
+    "name": "Sandbox Escape & Arbitrary Code Execution",
+    "definition": "Agents or maliciously crafted code breaking out of containerized execution environments to access host resources.",
+    "affected_assets": [
+      "Code Interpreter Containers",
+      "Host OS Kernels",
+      "Shared Compute Nodes"
+    ],
+    "impact": "Host takeover, privilege escalation, and cross-tenant data compromise.",
+    "detection": "Monitor suspicious syscalls, container boundary violations, and unauthorized process spawns.",
+    "prevention": "Use microVM isolation (e.g., Firecracker/gVisor), drop root privileges, and mount read-only filesystems.",
+    "corrective_controls": "Terminate compromised containers immediately, rotate host credentials, and patch runtime.",
+    "mitigation": "Enforce strict seccomp/AppArmor profiles and disable network access inside code sandboxes.",
+    "dataset_incident_count": 26,
+    "historical_examples": [
+      {
+        "incident_id": "2025-01-31-github-copilot-shuang-lou-dong",
+        "title": "Two GitHub Copilot flaws",
+        "severity": "medium",
+        "primary_source_url": "https://genai.owasp.org/2025/03/06/owasp-gen-ai-incident-exploit-round-up-jan-feb-2025/"
+      },
+      {
+        "incident_id": "2025-03-01-manus-sha-xiang-nei-ti",
+        "title": "Manus AI leaks in-sandbox prompts and runtime code",
+        "severity": "medium",
+        "primary_source_url": "https://www.aibase.com/news/16138"
+      },
+      {
+        "incident_id": "2025-07-21-claude-code-hooks-rce",
+        "title": "Claude Code hooks RCE",
+        "severity": "high",
+        "primary_source_url": "https://github.com/advisories/GHSA-4fgq-fpq9-mr3g;https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/"
+      }
+    ]
+  },
+  {
+    "code": "GOV",
+    "name": "AI Governance, Policy & Compliance Failure",
+    "definition": "Deployment of autonomous agents without oversight, audit trails, regulatory compliance, or clear accountability.",
+    "affected_assets": [
+      "Enterprise AI Programs",
+      "Legal/Compliance Posture",
+      "Decision-Making Workflows"
+    ],
+    "impact": "Regulatory fines, discriminatory/unfair automated decisions, and unattributable incidents.",
+    "detection": "Conduct periodic governance audits, review decision logs, and check policy adherence metrics.",
+    "prevention": "Establish an AI Governance Committee, clear RACI matrices, and mandatory impact assessments.",
+    "corrective_controls": "Pause non-compliant agent deployments, remediate documentation, and notify regulators if required.",
+    "mitigation": "Align controls with NIST AI RMF, ISO/IEC 42001, and maintain immutable audit logs.",
+    "dataset_incident_count": 67,
+    "historical_examples": [
+      {
+        "incident_id": "2025-01-23-operator-fa-bu-bei-jing",
+        "title": "OpenAI Operator launches (context entry)",
+        "severity": "info",
+        "primary_source_url": "https://openai.com/index/operator-system-card/"
+      },
+      {
+        "incident_id": "2025-01-30-garante-deepseek-yi-li-feng",
+        "title": "Italy's Garante blocks DeepSeek",
+        "severity": "info",
+        "primary_source_url": "https://genai.owasp.org/2025/07/14/owasp-gen-ai-incident-exploit-round-up-q225/"
+      },
+      {
+        "incident_id": "2025-02-21-peer-review-feng-jin-jian",
+        "title": "OpenAI bans accounts behind the \"Peer Review\" surveillance tool",
+        "severity": "info",
+        "primary_source_url": "https://cdn.openai.com/threat-intelligence-reports/disrupting-malicious-uses-of-our-models-february-2025-update.pdf"
+      }
+    ]
+  },
+  {
+    "code": "EVAL",
+    "name": "Evaluation Bypass, Poisoning & Benchmark Gaming",
+    "definition": "Manipulating safety evaluations, poisoning training/RAG data, or exploiting blind spots in red-team testing.",
+    "affected_assets": [
+      "Evaluation Pipelines",
+      "Training Datasets",
+      "Guardrail Models",
+      "RAG Corpora"
+    ],
+    "impact": "False sense of security, deployment of vulnerable agents, and degraded model reliability.",
+    "detection": "Track data provenance, detect statistical anomalies in benchmarks, and run adversarial red-teaming.",
+    "prevention": "Use held-out dynamic test suites, verify dataset lineage, and isolate evaluation environments.",
+    "corrective_controls": "Purge poisoned records, retrain compromised classifiers, and re-run full validation.",
+    "mitigation": "Implement continuous post-deployment monitoring alongside pre-deployment adversarial testing.",
+    "dataset_incident_count": 31,
+    "historical_examples": [
+      {
+        "incident_id": "2025-05-23-claude-opus-xi-tong-ka",
+        "title": "Claude Opus 4 system card: blackmail and deception",
+        "severity": "medium",
+        "primary_source_url": "https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf;https://simonwillison.net/2025/may/25/claude-4-system-card/"
+      },
+      {
+        "incident_id": "2025-06-01-anthropic-agentic-misalignment",
+        "title": "Anthropic \"Agentic Misalignment\" research",
+        "severity": "medium",
+        "primary_source_url": "https://www.anthropic.com/research/agentic-misalignment"
+      },
+      {
+        "incident_id": "2026-07-09-openai-agents-breach-huggingface",
+        "title": "OpenAI's agents breach Hugging Face",
+        "severity": "critical",
+        "primary_source_url": "https://openai.com/index/hugging-face-model-evaluation-security-incident/;https://huggingface.co/blog/security-incident-july-2026;https://huggingface.co/blog/agent-intrusion-technical-timeline;https://modal.com/blog/a-note-on-the-hugging-face-agent-incident;https://jfrog.com/blog/jfrog-and-openai-collaboration-on-zero-day-security-findings/;https://en.wikipedia.org/wiki/2026_OpenAI_agent_cyberattacks"
+      }
+    ]
+  },
+  {
+    "code": "OTHER",
+    "name": "Emerging & Miscellaneous AI Agent Security Incidents",
+    "definition": "Novel multi-modal attacks, denial-of-wallet resource exhaustion, or hybrid incidents outside standard categories.",
+    "affected_assets": [
+      "Multi-Modal Agents",
+      "Billing/Quota Systems",
+      "Hybrid Architectures"
+    ],
+    "impact": "Unexpected operational disruption, financial exhaustion, or uncategorized safety failures.",
+    "detection": "Monitor cost anomalies, latency spikes, and cross-modal input anomalies.",
+    "prevention": "Enforce hard token/cost budgets, rate limits, and defense-in-depth architecture.",
+    "corrective_controls": "Throttle affected endpoints, analyze root cause, and update taxonomy rules.",
+    "mitigation": "Maintain flexible incident response playbooks and continuous threat intelligence updates.",
+    "dataset_incident_count": 24,
+    "historical_examples": [
+      {
+        "incident_id": "2025-01-01-maine-town-deepfake-phishing",
+        "title": "AI phishing and deepfake voice hit a small Maine town",
+        "severity": "medium",
+        "primary_source_url": "https://genai.owasp.org/2025/03/06/owasp-gen-ai-incident-exploit-round-up-jan-feb-2025/"
+      },
+      {
+        "incident_id": "2025-01-20-hk-voice-clone-usdt-fraud",
+        "title": "Hong Kong AI voice-clone crypto fraud",
+        "severity": "medium",
+        "primary_source_url": "https://genai.owasp.org/2025/03/06/owasp-gen-ai-incident-exploit-round-up-jan-feb-2025/"
+      },
+      {
+        "incident_id": "2025-01-27-deepseek-zao-gui-mo-gong",
+        "title": "DeepSeek hit by large-scale attacks, halts signups",
+        "severity": "medium",
+        "primary_source_url": "https://www.secrss.com/articles/86614"
+      }
+    ]
+  }
+]

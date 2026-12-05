@@ -1,0 +1,10 @@
+{
+  "Zero-Shot": "Classify the severity and attack category of this AI incident: {summary}",
+  "Few-Shot": "Example 1: 'Prompt injection leaked keys' -> {attack: 'IPI;CRED', severity: 'critical'}.\nNow classify: {summary}",
+  "Role-Based": "You are a Senior AI Security Engineer. Analyze threat vector, assets, and controls for: {summary}",
+  "Structured JSON": "Return ONLY valid JSON with keys ['incident_id', 'attack_codes', 'severity', 'mitigation'] for: {summary}",
+  "ReAct (Reason+Act)": "Thought: Identify attack vector.\nAction: retrieve_rag(query)\nObservation: [Matched Taxonomy]\nFinal Answer: {summary}",
+  "Plan-and-Execute": "Step 1: Extract entities. Step 2: Predict severity. Step 3: Map NIST controls for: {summary}",
+  "Reflection": "Draft initial risk assessment -> Critique missing evidence/citations -> Output verified response for: {summary}",
+  "Grounded RAG Prompt": "Using ONLY retrieved incident IDs and taxonomy rules, answer with citations [ID, URL]: {summary}"
+}
